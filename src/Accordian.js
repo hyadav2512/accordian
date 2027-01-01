@@ -4,9 +4,13 @@ import "./accordian.css";
 function Accordian() {
   const [isExpanded, setIsExpanded] = useState({});
 
-  const htmlId = "html-description";
-  const cssId = "css-description";
-  const javascriptId = "javascript-description";
+  const accrodianItems = [
+    {
+      id: "htmlId", title: "HTML", description: "The HyperText Markup Language or HTML is the standard markup language for documents designed to be displayed in a web browser."
+    },
+    { id: "cssId", title: "CSS", description: "Cascading Style Sheets is a style sheet language used for describing the presentation of a document written in a markup language like HTML." },
+    { id: "javascriptId", title: "Javascript", description: "JavaScript is a programming language that conforms to the ECMAScript specification." }
+  ]
 
   const handleClick = (id) => {
     setIsExpanded((prev) => {
@@ -18,18 +22,14 @@ function Accordian() {
   }
 
   return (<>
-    <div id={htmlId}>
-      <div className={isExpanded[htmlId]?"open-arrow":"close-arrow"} onClick={(e) => handleClick(e.currentTarget.parentElement.id)}>HTML</div>
-      <div style =  {{display : isExpanded[htmlId] ? "block" : "none"}}>The HyperText Markup Language or HTML is the standard markup language for documents designed to be displayed in a web browser.</div>
-    </div>
-    <div id={cssId}>
-      <div className={isExpanded[cssId]?"open-arrow":"close-arrow"} onClick={(e) => handleClick(e.currentTarget.parentElement.id)}>CSS</div>
-      <div style = {{display : isExpanded[cssId] ? "block" : "none"}}>Cascading Style Sheets is a style sheet language used for describing the presentation of a document written in a markup language like HTML.</div>
-    </div>
-    <div id={javascriptId}>
-      <div className={isExpanded[javascriptId]?"open-arrow":"close-arrow"} onClick={(e) => handleClick(e.currentTarget.parentElement.id)}>JavaScript</div>
-      <div style =  {{display : isExpanded[javascriptId] ? "block" : "none"}}>JavaScript is a programming language that conforms to the ECMAScript specification.</div>
-    </div>
+    {
+      accrodianItems && accrodianItems.map((item) => {
+       return <div  className="accordion-item" key = {item.id}>
+          <button className={isExpanded[item.id]?"open-arrow":"close-arrow"} onClick={(e) => handleClick(item.id)}>{item.title}</button>
+          <div className = "accordian-description" style = {{display : isExpanded[item.id] ? "block" : "none"}}>{item.description}</div>
+        </div>
+      })
+    }
   </>)
 }
 export default Accordian;

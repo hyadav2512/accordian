@@ -4,6 +4,14 @@
    justify-content:space-between;
     align-items:center;
     cursor:pointer;
+    background: transparent;
+    border:none;
+     padding: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    width: 100%
 }
 
 .close-arrow::after, .open-arrow::after{
@@ -14,6 +22,7 @@
     border-bottom: 2px solid black;
     transform:rotate(45deg);
     display: inline-block;
+    transition: transform 0.3s ease;
 }
 
 .open-arrow::after{
@@ -26,17 +35,19 @@
     display: inline-block;
 }
 
-#html-description,
-#css-description,
-#javascript-description {
+.accordion-item{
     border: 2px solid black;
     padding: 10px;
     margin: 10px;
     border-radius: 5px;
 }
 
-#html-description:hover,
-#css-description:hover,
-#javascript-description:hover {
+.accordion-item:hover {
   background-color: lightgray;
+}
+
+.accordian-description{
+    padding: 10px;
+    margin-top: 10px;
+    border-top: 0.5px solid black;
 }
